@@ -1183,9 +1183,8 @@ vivṛtiryoganāmneyaṃ pūrṇādvayamayī kṛtā // 2 //
 saṃpūrṇeyaṃ paramārthasārasaṃgrahavivṛtiḥ kṛtistatrabhavatparamamāheśvaraśrīrājānakayogarājasya //
 ```
 
+<!-- NUWA-CORPUS END id=yogaraja-paramarthasaravivrti -->
 ---
 
 *本檔建立：2026-11-04*
 *相關：《[至上義精要](至上義精要-Paramārthasāra-Abhinavagupta.md)》（被註的本文）｜《[認出之心要](認出之心要-Pratyabhijñāhṛdaya-Kṣemarāja.md)》（同型的註者放大案例）*
-
-<!-- NUWA-CORPUS END id=yogaraja-paramarthasaravivrti -->

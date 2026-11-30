@@ -31,6 +31,8 @@
 ---
 
 
+<!-- NUWA-CORPUS BEGIN id=utpaladeva-sivastotravali unit=chars expect=44840 -->
+<!-- unit=chars：梵文沒有漢字，expect 是**非空白字元數**。 -->
 ## 第 1 首　`bhaktivilāsākhyaṃ prathamaṃ stotram`
 
 **1.1**　na dhyāyato na japataḥ syād yasyāvidhipūrvakam ｜ evam eva śivabhāsas taṃ numo bhaktiśālinam
@@ -995,6 +997,7 @@
 
 ---
 
+<!-- NUWA-CORPUS END id=utpaladeva-sivastotravali -->
 # 誠實邊界
 
 ## 已核對的

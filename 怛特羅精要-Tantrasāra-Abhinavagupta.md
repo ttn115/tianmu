@@ -259,9 +259,8 @@ karṇākṣimukhanāsādicakrasthaṃ devatāgaṇam // abhts_22.45
  ity eṣa yāmalayāgaḥ // abhts_22.49 uktavyāptike prāṇe viśvamaye proktasaṃvidvyāptyā tarpaṇānnagandhadhūpādisamarpaṇena upodbalanaṃ prāṇayāgaḥ // abhts_22.50 viśrāntirūḍhis tu saṃvidyāgaḥ prāg eva nirūpitaḥ // abhts_22.51 evam etebhyo yāgebhyo 'nyatamaṃ kṛtvā yadi tathāvidhanirvicikitsatāpacitritahṛdayaḥ śiṣyo bhavati tadā tasmai tadyāgadarśanapūrvakaṃ tilājyāhutipūrvakanirapekṣam eva pūrvoktavyāptyā anusaṃdhānakrameṇa avalokanayā dīkṣāṃ kuryāt parokṣadīkṣādike naimittikānte tu pūrva eva vidhiḥ // abhts_22.52 kevalam etad yāgapradhānatayā iti // abhts_22.53 guruśarīre saptamaḥ kulayāgaḥ sarvottamaḥ so 'pi prāg yāgasāhityena sakṛd eva kṛtaḥ sarvaṃ pūrayati iti śivam // abhts_22.54
 ```
 
+<!-- NUWA-CORPUS END id=abhinavagupta-tantrasara -->
 ---
 
 *本檔建立：2026-11-04。人格蒸餾：`人格庫/abhinavagupta-perspective/SKILL.md`*
 *相關：《[怛特羅無上](怛特羅無上-Tantrāloka-Abhinavagupta.md)》｜《[至上義精要](至上義精要-Paramārthasāra-Abhinavagupta.md)》*
-
-<!-- NUWA-CORPUS END id=abhinavagupta-tantrasara -->

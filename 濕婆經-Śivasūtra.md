@@ -61,6 +61,9 @@
 ---
 
 # 全文（IAST 轉寫）
+<!-- NUWA-CORPUS BEGIN id=sivasutra unit=chars expect=2360 -->
+<!-- unit=chars：梵文沒有漢字，expect 是**非空白字元數**。 -->
+<!-- 本區止於下方的「## 誠實邊界」——那一節是本庫自己的話，不算語料。 -->
 
 
 ## 第 1 章　第一 unmeṣa · śāmbhavopāya（濕婆方便）
@@ -224,6 +227,7 @@
 
 ---
 
+<!-- NUWA-CORPUS END id=sivasutra -->
 ## 誠實邊界
 
 - ~~**原檔檔頭的 `Source:` 欄為空**——底本未註明。**這是 GRETIL 這批檔案共通的文獻學弱點**，與《振動頌》《振動抉擇》相同。~~

@@ -17772,9 +17772,8 @@ idamabhinavaguptaprombhitaṃ śāstrasāraṃ śiva niśamaya tāvat sarvataḥ
 tava kila nutireṣā sā hi tvadrūpacarcetyabhinavaparituṣṭo lokamātmīkuruṣva // 85 AbhT_37.85
 ```
 
+<!-- NUWA-CORPUS END id=abhinavagupta-tantraloka -->
 ---
 
 *本檔建立：2026-11-04。人格蒸餾：`人格庫/abhinavagupta-perspective/SKILL.md`*
 *相關：《[怛特羅精要](怛特羅精要-Tantrasāra-Abhinavagupta.md)》｜《[至上義精要](至上義精要-Paramārthasāra-Abhinavagupta.md)》｜《[覺之十五頌](覺之十五頌-Bodhapañcadaśikā-Abhinavagupta.md)》｜《[自在認出論釋](自在認出論釋-Īśvarapratyabhijñāvimarśinī-Abhinavagupta.md)》*
-
-<!-- NUWA-CORPUS END id=abhinavagupta-tantraloka -->

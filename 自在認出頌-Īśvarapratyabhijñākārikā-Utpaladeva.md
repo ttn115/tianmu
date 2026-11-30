@@ -36,6 +36,9 @@
 ---
 
 
+<!-- NUWA-CORPUS BEGIN id=utpaladeva-ipkarika unit=chars keep_quoted=1 plain=1 expect=46258 -->
+<!-- keep_quoted=1 收回 `>` 行的頌文；plain=1 剝行首的 `**〔自註 N〕**` 標籤與 Markdown 強調號。 -->
+<!-- 這兩件都做了才標得了——這就是本檔一直標不了的原因。 -->
 ## 1. jñānādhikāraḥ　知之章
 
 ### 1.1.1
@@ -1469,6 +1472,7 @@
 
 ---
 
+<!-- NUWA-CORPUS END id=utpaladeva-ipkarika -->
 # 誠實邊界
 
 ## 已核對的

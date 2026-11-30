@@ -37,6 +37,9 @@
 ---
 
 # 全文（IAST 轉寫）
+<!-- NUWA-CORPUS BEGIN id=vijnanabhairava unit=chars expect=14767 -->
+<!-- unit=chars：梵文沒有漢字，expect 是**非空白字元數**。 -->
+<!-- 本區止於下方的「## 誠實邊界」——那一節是本庫自己的話，不算語料。 -->
 
 **1.**　śrī devy uvāca ⎸
 　　　śrutaṃ deva mayā sarvaṃ rudrayāmalasambhavam ⎸
@@ -536,6 +539,7 @@
 
 ---
 
+<!-- NUWA-CORPUS END id=vijnanabhairava -->
 ## 誠實邊界
 
 - **原檔檔頭的 `Source:` 欄為空**——底本未註明。**本檔這一點成立**，與《振動頌》頌文單行本相同。

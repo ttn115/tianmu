@@ -129,8 +129,7 @@ bhairavaḥ sarvabhāvānāṃ svabhāvaḥ pariśīlyate || AgBpd_15
 sukumāramatīn śiṣyān prabodhayitum añjasā |ime 'bhinavaguptena ślokāḥ pañcadaśoditāḥ ||
 ```
 
+<!-- NUWA-CORPUS END id=abhinavagupta-bodhapancadasika -->
 ---
 
 *本檔建立：2026-11-04。人格蒸餾：`人格庫/abhinavagupta-perspective/SKILL.md`*
-
-<!-- NUWA-CORPUS END id=abhinavagupta-bodhapancadasika -->

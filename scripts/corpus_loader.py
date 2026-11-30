@@ -274,6 +274,27 @@ REGISTERED = {
     "ksemaraja-spandanirnaya":         71737,
     "spandakarika":                     4791,
     "abhinavagupta-bodhapancadasika":   1424,
+    #: ⭐ 2026-11-30（二）又標 4 個。原本以為「本體區夾著中文註、不能標」，
+    #:    實際那些註自成一節（`## 誠實邊界`）——**是我的 span 止於檔尾才錯**，
+    #:    改成止於 `## 誠實邊界` 就乾淨了，一個字都不必搬。
+    "ksemaraja-pratyabhijnahrdaya":     29905,
+    "vijnanabhairava":                 14767,
+    "abhinavagupta-paramarthasara":    10533,
+    "sivasutra":                        2360,
+    #: ⭐⭐ 2026-11-30（三）再標 3 個。我原本把它們列為「梵文與分析交錯、
+    #:    沒有可機械定位的邊界」——**那也是錯的**：資料掃出來，三個檔各有
+    #:    一個占 98–100% 的連續純梵文區，而邊界就是現成的標題
+    #:    （濕婆經疏甚至有一個叫「正文」的標題）。
+    #: ⚠️ abhinavagupta-ipvimarsini 不含開場六偈（Ipkv_1–6）：
+    #:    那一節的梵文與本庫的中譯同段交錯。
+    "abhinavagupta-ipvimarsini":      247852,
+    "utpaladeva-sivastotravali":       44840,
+    "bhaskara-sivasutravarttika":      36728,
+    #: ⭐⭐ 2026-11-30（四）最後 2 個，15/15 完成。
+    #:    它們的排法是「頌文在 `>` 行、自註的漢字標籤與梵文同一行」，
+    #:    所以要 keep_quoted=1 ＋ 新增的 plain=1 兩件一起做才標得了。
+    "utpaladeva-ipkarika":             46258,
+    "utpaladeva-ajadapramatrsiddhi":    8297,
     "lin-yi":               998,
     "laozi-jing-lidaochun": 5261,
     "guo-xiang":        56558,
@@ -417,7 +438,7 @@ def measure(s, unit="han"):
 
 
 def _strip(lines, keep_quoted=False, drop_bracketed=False, select=None,
-           exclude=None):
+           exclude=None, plain=False):
     r"""剥掉本库自己的字，留下原典。
 
     `select` 用于「经＋注」体的语料：那种底本把两（三）层写在同一段里，
@@ -488,6 +509,18 @@ def _strip(lines, keep_quoted=False, drop_bracketed=False, select=None,
     out = "\n".join(keep)
     if drop_bracketed:
         out = re.sub(r'【[^】]*】', '', out)
+    if plain:
+        #: ⭐ 2026-11-30：`plain=1` 剝「行首的 `**〔標籤〕**`」與 Markdown 強調號。
+        #:
+        #: 為什麼需要：《自在認出頌》《非無情能知者之證成》兩檔的排法是
+        #:   `### 1.1.4`              ← 標題（本來就剝）
+        #:   `> **梵文頌…**`           ← 頌文在 `>` 行（要 keep_quoted=1 收回）
+        #:   `**〔自註 1.1.4〕** 梵文…` ← 自註，而**標籤的漢字與梵文同一行**
+        #: 所以光靠 keep_quoted 會丟掉自註的標籤問題，光剝標籤會丟掉頌文。
+        #: ⚠️ 兩檔合計 428 行頌文在 `>` 行、232 行自註標籤含 526 漢字
+        #:    ——這就是它們一直標不了的確切原因。
+        out = re.sub(r'(?m)^\s*\*\*〔[^〕]*〕\*\*\s*', '', out)
+        out = out.replace("**", "")
     return out
 
 def _spans(path):
@@ -530,7 +563,8 @@ def _spans(path):
                                f.get("keep_quoted") == "1",
                                f.get("drop_bracketed") == "1",
                                f.get("select"),
-                               f.get("exclude")),
+                               f.get("exclude"),
+                               f.get("plain") == "1"),
                         f.get("unit", "han")))
     if stack:
         raise SystemExit("BEGIN 沒有收尾：%s 第 %d 行" % (path, stack[-1][0] + 1))

@@ -112,6 +112,9 @@ na vānyatrāpi tu svātmanyeṣā syādupakāriṇī // Ipkv_6
 granthakāraḥ aparokṣamātmadṛṣṭaśaktikāṃ parameśvaratanmayatāṃ paratra saṃcikramayiṣuḥ, svatādātmyasamarpaṇapūrvam avighnena tatsampattiṃ manyamānaḥ, parameśvarotkarṣaprahvatāparāmarśaśeṣatayā parameśvaratādātmyayogyatāpādanabuddhyāprayojanam āsūtrayatiḥ ----
 
 
+<!-- NUWA-CORPUS BEGIN id=abhinavagupta-ipvimarsini unit=chars expect=247852 -->
+<!-- unit=chars：梵文沒有漢字，expect 是**非空白字元數**。 -->
+<!-- ⚠️ 開場六偈（Ipkv_1–6，註者自作）**不在本層**——那一節的梵文與本庫的中譯同段交錯，沒有可機械定位的邊界。 -->
 # 1. jñānādhikāra　知之章
 
 ### 1.1.1
@@ -1996,6 +1999,7 @@ iti śrīmadācāryotpaladevaviracitāyāmīśvarapratyabhijñāyāṃ śrīmad�
 
 ---
 
+<!-- NUWA-CORPUS END id=abhinavagupta-ipvimarsini -->
 # 跨代對照：三代都說「我這本是給跟不上的人看的」
 
 **這是把本檔與資料夾裡另三部對讀才看得見的一條線。**

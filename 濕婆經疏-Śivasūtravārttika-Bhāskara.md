@@ -150,6 +150,8 @@
 
 ---
 
+<!-- NUWA-CORPUS BEGIN id=bhaskara-sivasutravarttika unit=chars expect=36728 -->
+<!-- unit=chars：梵文沒有漢字，expect 是**非空白字元數**。 -->
 ## 正文（經與註分層）
 
 ## 第一章 prathama unmeṣa
@@ -1439,6 +1441,7 @@ anugṛhṇantu nāmaitat santaḥ saṃtoṣam āgatāḥ  // 3.45:19
 
 ---
 
+<!-- NUWA-CORPUS END id=bhaskara-sivasutravarttika -->
 ## 未核對
 
 - ⚠️ **GRETIL header 未標註者名**；歸於 Bhāskara 依外部文獻，**未查 1925 年底本署名**。
