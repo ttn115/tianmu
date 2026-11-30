@@ -247,6 +247,11 @@ REGISTERED = {
     "laozi-jing-heshang": 5284,
     "wangbi":           11797,
     "laozi-jing-wangbi":  5297,
+    #: 2026-11-30 補登兩份《道德經》經文見證，湊成四個傳本：
+    #:    河上公本 5,284／王弼本 5,297／通行本 5,279／李道純校定本 5,261。
+    #:    四本字數落在 36 字（0.68%）之內。
+    "laozi-jing-tongxing": 5279,
+    "laozi-jing-lidaochun": 5261,
     "guo-xiang":        56558,
     "cheng-xuanying":  160399,
     #: ⚠️ 2026-11-24：34 行卷末題署（「南華真經註疏卷之二」一類）一直
