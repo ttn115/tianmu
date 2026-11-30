@@ -57,6 +57,9 @@
 ---
 
 # 全文（IAST 轉寫）
+<!-- NUWA-CORPUS BEGIN id=ksemaraja-spandanirnaya unit=chars expect=71737 -->
+<!-- unit=chars：梵文沒有漢字，所以 expect 是**非空白字元數**。 -->
+<!-- 本區剝掉 # 行與 > 行之後漢字為 0（已驗）——任何中文漏進來都會讓字元數變動而觸發自檢。 -->
 
 > **讀法**：`### 章.頌` 下先列**頌文**（引用區塊、粗體），其後為 Kṣemarāja 的註釋段，編號 `〔章.頌·段〕`。
 > `⎸` 為半頌分隔，`‖` 為頌末。
@@ -1383,6 +1386,7 @@
 
 ---
 
+<!-- NUWA-CORPUS END id=ksemaraja-spandanirnaya -->
 # 誠實邊界
 
 ## 已核對的

@@ -128,6 +128,9 @@ Abhinavagupta: Tantrāloka
 
 
 # Text
+<!-- NUWA-CORPUS BEGIN id=abhinavagupta-tantraloka unit=chars expect=577246 -->
+<!-- unit=chars：梵文沒有漢字，所以 expect 是**非空白字元數**。 -->
+<!-- 本區剝掉 # 行與 > 行之後漢字為 0（已驗）——任何中文漏進來都會讓字元數變動而觸發自檢。 -->
 
 :t atha śrī tantrālokaḥ
 
@@ -17773,3 +17776,5 @@ tava kila nutireṣā sā hi tvadrūpacarcetyabhinavaparituṣṭo lokamātmīku
 
 *本檔建立：2026-11-04。人格蒸餾：`人格庫/abhinavagupta-perspective/SKILL.md`*
 *相關：《[怛特羅精要](怛特羅精要-Tantrasāra-Abhinavagupta.md)》｜《[至上義精要](至上義精要-Paramārthasāra-Abhinavagupta.md)》｜《[覺之十五頌](覺之十五頌-Bodhapañcadaśikā-Abhinavagupta.md)》｜《[自在認出論釋](自在認出論釋-Īśvarapratyabhijñāvimarśinī-Abhinavagupta.md)》*
+
+<!-- NUWA-CORPUS END id=abhinavagupta-tantraloka -->

@@ -103,6 +103,9 @@ BOLD for kārikās and catch words in commentary
 
 
 # Text
+<!-- NUWA-CORPUS BEGIN id=yogaraja-paramarthasaravivrti unit=chars expect=118474 -->
+<!-- unit=chars：梵文沒有漢字，所以 expect 是**非空白字元數**。 -->
+<!-- 本區剝掉 # 行與 > 行之後漢字為 0（已驗）——任何中文漏進來都會讓字元數變動而觸發自檢。 -->
 
 oṃ namaścidātmaparamārthavapuṣe //
 
@@ -1184,3 +1187,5 @@ saṃpūrṇeyaṃ paramārthasārasaṃgrahavivṛtiḥ kṛtistatrabhavatparam
 
 *本檔建立：2026-11-04*
 *相關：《[至上義精要](至上義精要-Paramārthasāra-Abhinavagupta.md)》（被註的本文）｜《[認出之心要](認出之心要-Pratyabhijñāhṛdaya-Kṣemarāja.md)》（同型的註者放大案例）*
+
+<!-- NUWA-CORPUS END id=yogaraja-paramarthasaravivrti -->

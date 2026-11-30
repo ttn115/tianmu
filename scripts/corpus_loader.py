@@ -262,6 +262,18 @@ REGISTERED = {
     #:    （都是「日」的 OCR 誤讀，證據是「曰：」0 次）；
     #:    其中 42 個在已改為 ### 的日期標題行上，不計入本層。
     "wang-dehuai":        18711,
+
+    #: ⭐⭐ 2026-11-30：梵文語料第一次有自檢邊界（unit=chars，
+    #:    因為梵文沒有漢字，expect 只能是 0 ——那不是忘了登錄，
+    #:    是載入器的設計把它排除在外）。
+    #: ⚠️ 只標了本體區「可機械定位且剝乾淨後漢字為 0」的 6 個檔；
+    #:    另 9 個梵文檔的理由見 nuwa-skill/專案總覽.md 缺口 1。
+    "abhinavagupta-tantraloka":       577246,
+    "yogaraja-paramarthasaravivrti":  118474,
+    "abhinavagupta-tantrasara":        96960,
+    "ksemaraja-spandanirnaya":         71737,
+    "spandakarika":                     4791,
+    "abhinavagupta-bodhapancadasika":   1424,
     "lin-yi":               998,
     "laozi-jing-lidaochun": 5261,
     "guo-xiang":        56558,
@@ -374,6 +386,34 @@ NOTE = {
 def han(s):
     """漢字數（不含標點與拉丁字）。"""
     return len(HAN.findall(s))
+
+
+#: ⭐ 2026-11-30 新增：第二種計量單位。
+#:
+#: 為什麼需要
+#: ----------
+#: 本庫有 15 個梵文檔（約 1.58 MB）**一個都沒有自檢標記**，
+#: 而根本原因不是忘了登錄——是 `expect` 寫死成「漢字數」，
+#: **梵文沒有漢字，所以 expect 只能是 0，自檢等於沒有。**
+#:
+#: ⚠️ 不要把這件事和 2026-11-04 那個坑混在一起。那次的教訓是
+#: 「跨檔比較『每詞』指標會被 GRETIL 各檔的轉寫慣例汙染」，講的是
+#: **跨檔比較**。而邊界自檢只需要一個**穩定的計數**，不需要可跨檔比較
+#: ——所以字元數就夠用，而且不受轉寫慣例影響。
+#:
+#: 用法：標記寫 `unit=chars`，expect 就是**非空白字元數**。
+#: ⭐ 梵文本體區若剝乾淨應該**一個漢字都沒有**，所以同一段再嵌一個
+#:    `expect=0` 的漢字層，就是第二道自檢
+#:    （「我的中文註解有沒有漏在本體區裡」）。
+UNIT = {}
+_WS = re.compile(r'\s+')
+
+
+def measure(s, unit="han"):
+    """按單位計量。unit: "han"（漢字）或 "chars"（非空白字元）。"""
+    if unit == "chars":
+        return len(_WS.sub("", s))
+    return han(s)
 
 
 def _strip(lines, keep_quoted=False, drop_bracketed=False, select=None,
@@ -490,7 +530,8 @@ def _spans(path):
                                f.get("keep_quoted") == "1",
                                f.get("drop_bracketed") == "1",
                                f.get("select"),
-                               f.get("exclude"))))
+                               f.get("exclude")),
+                        f.get("unit", "han")))
     if stack:
         raise SystemExit("BEGIN 沒有收尾：%s 第 %d 行" % (path, stack[-1][0] + 1))
     return out
@@ -512,8 +553,9 @@ def load_all(check=True):
         if "NUWA-CORPUS BEGIN" not in head and "NUWA-CORPUS BEGIN" not in \
                 io.open(path, encoding='utf-8').read():
             continue
-        for aid, expect, _kq, text in _spans(path):
-            got = han(text)
+        for aid, expect, _kq, text, unit in _spans(path):
+            UNIT[aid] = unit
+            got = measure(text, unit)
             if got != expect:
                 bad.append((os.path.relpath(path, ROOT), aid, expect, got))
             parts.setdefault(aid, []).append(text)
@@ -538,8 +580,8 @@ def main():
     print("=" * 62)
     corp = load_all(check=False)
     ok = True
-    for aid in sorted(corp, key=lambda a: -han(corp[a])):
-        got = han(corp[aid])
+    for aid in sorted(corp, key=lambda a: -measure(corp[a], UNIT.get(a, "han"))):
+        got = measure(corp[aid], UNIT.get(aid, "han"))
         reg = REGISTERED.get(aid)
         if reg is None:
             verdict = "（未登錄）"
@@ -549,12 +591,17 @@ def main():
             verdict = "⚠️ 差 %+d" % (got - reg)
             if aid not in NOTE:
                 ok = False
-        print("  %-16s %8d  %s" % (aid, got, verdict))
+        u = " 字元" if UNIT.get(aid) == "chars" else ""
+        print("  %-16s %8d%-3s %s" % (aid, got, u, verdict))
         if aid in NOTE:
             print("  %-16s          ↳ %s" % ("", NOTE[aid]))
     print("=" * 62)
-    tot = sum(han(t) for t in corp.values())
+    tot = sum(han(t) for a, t in corp.items() if UNIT.get(a) != "chars")
     print("  合計 %d 漢字，%d 個角色" % (tot, len(corp)))
+    sk = [a for a in corp if UNIT.get(a) == "chars"]
+    if sk:
+        print("  ＋ 非漢語語料 %d 層、%d 非空白字元（另計，見 unit=chars）"
+              % (len(sk), sum(measure(corp[a], "chars") for a in sk)))
     print("  全部相符（或已附說明）" if ok else "  ⚠️⚠️ 有未說明的不符，請查分層")
     return 0 if ok else 1
 

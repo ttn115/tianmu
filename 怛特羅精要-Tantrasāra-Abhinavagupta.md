@@ -91,6 +91,9 @@ Input by Oliver Hellwig
 
 
 # Text
+<!-- NUWA-CORPUS BEGIN id=abhinavagupta-tantrasara unit=chars expect=96960 -->
+<!-- unit=chars：梵文沒有漢字，所以 expect 是**非空白字元數**。 -->
+<!-- 本區剝掉 # 行與 > 行之後漢字為 0（已驗）——任何中文漏進來都會讓字元數變動而觸發自檢。 -->
 
 tantrasāra, prathamam āhnikam
 vimalakalāśrayābhinavasṛṣṭimahā jananī bharitatanuś ca pañcamukhaguptarucir janakaḥ /
@@ -260,3 +263,5 @@ karṇākṣimukhanāsādicakrasthaṃ devatāgaṇam // abhts_22.45
 
 *本檔建立：2026-11-04。人格蒸餾：`人格庫/abhinavagupta-perspective/SKILL.md`*
 *相關：《[怛特羅無上](怛特羅無上-Tantrāloka-Abhinavagupta.md)》｜《[至上義精要](至上義精要-Paramārthasāra-Abhinavagupta.md)》*
+
+<!-- NUWA-CORPUS END id=abhinavagupta-tantrasara -->
