@@ -251,6 +251,12 @@ REGISTERED = {
     #:    河上公本 5,284／王弼本 5,297／通行本 5,279／李道純校定本 5,261。
     #:    四本字數落在 36 字（0.68%）之內。
     "laozi-jing-tongxing": 5279,
+    #: 2026-11-30 收《傷寒論》宋本（來源：李宇銘博士校對的 PDF 文字層）。
+    #: ⚠️ zhang-zhongjing 是「張仲景述、王叔和撰次」的文本，不是親筆；
+    #:    與 taiyi（託名呂洞賓）同類的歸屬問題。
+    #: ⭐ lin-yi 是本庫第一次把宋代校正者的話從醫經正文裡分出來。
+    "zhang-zhongjing":    24663,
+    "lin-yi":               998,
     "laozi-jing-lidaochun": 5261,
     "guo-xiang":        56558,
     "cheng-xuanying":  160399,
