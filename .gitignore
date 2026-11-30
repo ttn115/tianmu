@@ -1,2 +1,9 @@
 # 原始掃描 425.5 MB（448 頁 / 每頁 3.6 MP）；版控用的是 120 DPI 縮減版 内证观察笔记.pdf
 内证观察笔记-原始掃描.pdf
+
+# ⚠️⚠️ 2026-12-01：私有語料的防護。
+# `vitalik-buterin-perspective/references/writings/`（163 篇博客、3.5 MB）
+# 刻意只留在 nuwa-skill/（非 git repo），使用者指示「不公開」，
+# 且該站台查不到授權聲明。
+# 這一行是防止「哪天有人把角色資料夾鏡像進 人格庫/」時連語料一起推上來。
+人格庫/*/references/writings/
