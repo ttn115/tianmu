@@ -424,6 +424,31 @@ license: Complete terms in LICENSE
 
 ---
 
+## ⭐ 2026-11-30 補：他的梵文語料現在有自檢邊界，可以直接 `load()`
+
+載入器加了 `unit=chars`（梵文沒有漢字，所以 `expect` 是**非空白字元數**），
+15 個梵文檔**全部**標完。本角色的層：
+
+| id | 文本 | 非空白字元 | 備註 |
+|---|---|--:|---|
+| `abhinavagupta-tantraloka` | 《怛特羅無上》Tantrāloka | **577,246** |  |
+| `abhinavagupta-ipvimarsini` | 《自在認出論釋》ĪPV | **247,852** | ⚠️ **不含開場六偈**（`Ipkv_1`–`6`，註者自作）——那一節的梵文與本庫中譯同段交錯 |
+| `abhinavagupta-tantrasara` | 《怛特羅精要》Tantrasāra | **96,960** |  |
+| `abhinavagupta-paramarthasara` | 《至上義精要》Paramārthasāra | **10,533** |  |
+| `abhinavagupta-bodhapancadasika` | 《覺之十五頌》Bodhapañcadaśikā | **1,424** |  |
+
+**五層合計 934,015 非空白字元**，是本庫規模最大的非漢語語料。
+
+用法：`from corpus_loader import load; load("abhinavagupta-tantraloka")`
+（`tianmu/scripts/corpus_loader.py`；對帳表會把漢語與梵文分開列。）
+
+⚠️ **字元數不是詞數**，與上方表格的「詞」欄不是同一個量。
+它的用途是**邊界自檢**——邊界一漂移就 exit 1。
+⚠️ 而 **2026-11-04 的轉寫慣例汙染仍未解決**：
+**跨檔比較梵文的「每詞」指標會被 GRETIL 各檔的輸入慣例汙染**，
+那個問題與邊界自檢無關，**還在**。
+
+
 ## 誠實邊界
 
 - ⚠️⚠️ **原版的四個模型我撤回了三個，理由是詞頻完全不支持**：

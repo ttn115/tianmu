@@ -354,6 +354,27 @@ license: Complete terms in LICENSE
 
 ---
 
+## ⭐ 2026-11-30 補：他的梵文語料現在有自檢邊界，可以直接 `load()`
+
+載入器加了 `unit=chars`（梵文沒有漢字，所以 `expect` 是**非空白字元數**），
+15 個梵文檔**全部**標完。本角色的層：
+
+| id | 文本 | 非空白字元 | 備註 |
+|---|---|--:|---|
+| `bhaskara-sivasutravarttika` | 《濕婆經疏》Śivasūtravārttika | **36,728** | 邊界就是該檔自己的「## 正文（經與註分層）」標題 |
+
+⭐ 對照組也登錄了：`sivasutra` 2,360（他的傳本《濕婆經》經文）、以及另一家註 `ksemaraja-spandanirnaya` 71,737——**本庫做「同一本經、兩家註」比較所需的三層都在了。**
+
+用法：`from corpus_loader import load; load("bhaskara-sivasutravarttika")`
+（`tianmu/scripts/corpus_loader.py`；對帳表會把漢語與梵文分開列。）
+
+⚠️ **字元數不是詞數**，與上方表格的「詞」欄不是同一個量。
+它的用途是**邊界自檢**——邊界一漂移就 exit 1。
+⚠️ 而 **2026-11-04 的轉寫慣例汙染仍未解決**：
+**跨檔比較梵文的「每詞」指標會被 GRETIL 各檔的輸入慣例汙染**，
+那個問題與邊界自檢無關，**還在**。
+
+
 ## 誠實邊界
 
 - ⚠️⚠️ **GRETIL 的 header 沒有標註者名**（只寫「Sivasutra (with Vartika)」）。**歸於 Bhāskara 是依外部文獻，本 Skill 未查 1925 年底本本身的署名。**
