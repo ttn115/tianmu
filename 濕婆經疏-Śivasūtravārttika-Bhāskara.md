@@ -150,7 +150,7 @@
 
 ---
 
-<!-- NUWA-CORPUS BEGIN id=bhaskara-sivasutravarttika unit=chars expect=36728 -->
+<!-- NUWA-CORPUS BEGIN id=bhaskara-sivasutravarttika unit=chars expect=36728 attribution=self -->
 <!-- unit=chars：梵文沒有漢字，expect 是**非空白字元數**。 -->
 ## 正文（經與註分層）
 

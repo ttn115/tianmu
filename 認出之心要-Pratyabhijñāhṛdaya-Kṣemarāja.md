@@ -46,7 +46,7 @@
 ---
 
 # 全文（IAST 轉寫）
-<!-- NUWA-CORPUS BEGIN id=ksemaraja-pratyabhijnahrdaya unit=chars expect=29905 -->
+<!-- NUWA-CORPUS BEGIN id=ksemaraja-pratyabhijnahrdaya unit=chars expect=29905 attribution=self -->
 <!-- unit=chars：梵文沒有漢字，expect 是**非空白字元數**。 -->
 <!-- 本區止於下方的「## 誠實邊界」——那一節是本庫自己的話，不算語料。 -->
 

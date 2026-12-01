@@ -430,6 +430,55 @@ UNIT = {}
 _WS = re.compile(r'\s+')
 
 
+#: ⭐⭐⭐ 2026-12-02：`attribution=` —— 回答「**這一層的字真的出自這個人嗎**」。
+#:
+#: 為什麼需要：檢查器第 9 項只驗「路徑存在、有規模數字」，**不驗作者歸屬**。
+#: 於是 `lu-dongbin` 是 9/9，而那 6,368 漢字的《太乙金華宗旨》是清康熙年間的
+#: 扶乩之作、託名唐代呂洞賓——語料自己就證明了（第一章回顧全真道
+#: 「盛者盛其徒眾，衰者衰於心傳，以至今日，氾濫極矣」並奉淨明道許祖為當下權威，
+#: **唐代人寫不出這兩句**）。9/9 的正確讀法是「**有可離線核對的文本**」，
+#: 不是「**有本人的話**」。這個欄位把那兩件事分開。
+#:
+#: ⚠️⚠️ 為什麼寫在標記裡而不是像 REGISTERED 那樣開一張中央表：
+#:    **歸屬是 span 的性質，不是 id 的性質。** `mayu` 這一個 id 橫跨三個檔——
+#:    《丹陽真人語錄》（**輯者王頤中**，文中自稱「僕」）是他人記錄，
+#:    而《洞玄金玉集》（自署「崑崙無為清淨丹陽馬真人**述**」）與《漸悟集》是他自己的詞集。
+#:    一張 id→歸屬的表**寫不出這件事**。
+#:
+#: 七個值，每一個都有客觀判準：
+#:   `self`       本人手筆：他自己寫的書、詩、詞、註、書信、筆記
+#:                （底本如此署而本庫無反證；**註者的註是註者自己的字**）
+#:   `recorded`   本人之言、他人之筆：語錄體、「某某曰」、對話錄裡被記下的話
+#:   `compiled`   本人著作，但傳世本經他人撰次／編次／刪定，原貌不可知
+#:   `attributed` 託名：署其名，而**本庫有可指認的反證**
+#:   `fictional`  作者虛構或寓名的人物之言
+#:   `anonymous`  這一層**不對應可考的個人**：記錄者層、「或曰」、題署、引書
+#:   `uncertain`  本庫判不出——**這是正當答案，不是待辦**，但要能說出不確定在哪
+#:
+#: ⚠️ `attributed` 與 `uncertain` 的分界：有反證才叫託名。
+#:    河上公是 `attributed`（該檔自己寫「身分與年代皆不可考的託名人物」）；
+#:    《振動頌》是 `uncertain`（該檔自己寫「學界至今未定」）。
+#: ⭐ 一個 span 真的橫跨兩類時用 `+` 併寫（例：`recorded+self`）——
+#:    `wang-yangming` 那一層同時含語錄與書信，而那是事實，不是含糊。
+ATTRIBUTIONS = ("self", "recorded", "compiled", "attributed",
+                "fictional", "anonymous", "uncertain")
+
+#: {id: {值}} —— load_all() 會填。一個 id 有多個值＝它的 span 跨了類（見 mayu）。
+ATTRIB = {}
+
+
+def _check_attrib(val, path, line):
+    """驗 `attribution=` 的值，順手擋拼錯——打錯的值比沒填更糟。"""
+    parts = [x for x in val.split("+") if x]
+    if not parts:
+        raise SystemExit("attribution= 是空的：%s 第 %d 行" % (path, line))
+    for x in parts:
+        if x not in ATTRIBUTIONS:
+            raise SystemExit("attribution=%s 不是認得的值（%s）：%s 第 %d 行"
+                             % (x, "／".join(ATTRIBUTIONS), path, line))
+    return set(parts)
+
+
 def measure(s, unit="han"):
     """按單位計量。unit: "han"（漢字）或 "chars"（非空白字元）。"""
     if unit == "chars":
@@ -547,6 +596,8 @@ def _spans(path):
             f = _kv(m.group("kv"))
             if "id" not in f or "expect" not in f:
                 raise SystemExit("BEGIN 缺 id 或 expect：%s 第 %d 行" % (path, k + 1))
+            if "attribution" in f:
+                _check_attrib(f["attribution"], path, k + 1)
             stack.append((k, f))
             continue
         m = END.search(line)
@@ -565,7 +616,8 @@ def _spans(path):
                                f.get("select"),
                                f.get("exclude"),
                                f.get("plain") == "1"),
-                        f.get("unit", "han")))
+                        f.get("unit", "han"),
+                        f.get("attribution")))
     if stack:
         raise SystemExit("BEGIN 沒有收尾：%s 第 %d 行" % (path, stack[-1][0] + 1))
     return out
@@ -581,18 +633,29 @@ def _walk():
 
 def load_all(check=True):
     """{id: 正文} —— 同一個 id 的多個片段會依檔名順序接起來。"""
-    parts, bad = {}, []
+    parts, bad, noattrib = {}, [], []
     for path in _walk():
         head = io.open(path, encoding='utf-8').read(4096)
         if "NUWA-CORPUS BEGIN" not in head and "NUWA-CORPUS BEGIN" not in \
                 io.open(path, encoding='utf-8').read():
             continue
-        for aid, expect, _kq, text, unit in _spans(path):
+        for aid, expect, _kq, text, unit, attrib in _spans(path):
             UNIT[aid] = unit
+            #: ⚠️ 沒申報歸屬的 span 一律記下來。2026-12-02 起 272 個 span 全有，
+            #:    所以「沒有」只會是新加的層忘了寫——那要擋，不要默默放過。
+            if attrib:
+                ATTRIB.setdefault(aid, set()).update(attrib.split("+"))
+            else:
+                noattrib.append((os.path.relpath(path, ROOT), aid))
             got = measure(text, unit)
             if got != expect:
                 bad.append((os.path.relpath(path, ROOT), aid, expect, got))
             parts.setdefault(aid, []).append(text)
+    if check and noattrib:
+        for rel, aid in noattrib:
+            print("❌ 這個 span 沒有 attribution=：%s [%s]" % (rel, aid),
+                  file=sys.stderr)
+        raise SystemExit("新層必須申報歸屬（七個值見 ATTRIBUTIONS）。")
     if check and bad:
         for rel, aid, expect, got in bad:
             print("❌ 標記對不上：%s [%s] expect=%d got=%d (%+d)"
@@ -637,6 +700,29 @@ def main():
         print("  ＋ 非漢語語料 %d 層、%d 非空白字元（另計，見 unit=chars）"
               % (len(sk), sum(measure(corp[a], "chars") for a in sk)))
     print("  全部相符（或已附說明）" if ok else "  ⚠️⚠️ 有未說明的不符，請查分層")
+
+    #: ⭐⭐⭐ 歸屬分佈：回答「這些層的字真的出自這些人嗎」。見 ATTRIBUTIONS。
+    print()
+    print("作者歸屬（attribution=）")
+    print("-" * 62)
+    size = {a: measure(corp[a], UNIT.get(a, "han")) for a in corp}
+    for v in ATTRIBUTIONS:
+        ids = [a for a in corp if ATTRIB.get(a) == {v}]
+        if not ids:
+            continue
+        han_n = sum(size[a] for a in ids if UNIT.get(a) != "chars")
+        ch_n = sum(size[a] for a in ids if UNIT.get(a) == "chars")
+        tail = ("，%d 非空白字元" % ch_n) if ch_n else ""
+        print("  %-11s %3d 層　%9d 漢字%s" % (v, len(ids), han_n, tail))
+    mixed = sorted(a for a in corp if len(ATTRIB.get(a, ())) > 1)
+    if mixed:
+        print()
+        print("  ⭐ 跨類的 id（它的 span 不只一種歸屬——**歸屬是 span 的性質**）：")
+        for a in mixed:
+            print("     %-16s %s" % (a, "＋".join(sorted(ATTRIB[a]))))
+    miss = sorted(a for a in corp if a not in ATTRIB)
+    if miss:
+        print("  ⚠️⚠️ %d 層未申報歸屬：%s" % (len(miss), "、".join(miss)))
     return 0 if ok else 1
 
 

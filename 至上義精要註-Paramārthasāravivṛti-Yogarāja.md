@@ -103,7 +103,7 @@ BOLD for kārikās and catch words in commentary
 
 
 # Text
-<!-- NUWA-CORPUS BEGIN id=yogaraja-paramarthasaravivrti unit=chars expect=118474 -->
+<!-- NUWA-CORPUS BEGIN id=yogaraja-paramarthasaravivrti unit=chars expect=118474 attribution=self -->
 <!-- unit=chars：梵文沒有漢字，所以 expect 是**非空白字元數**。 -->
 <!-- 本區剝掉 # 行與 > 行之後漢字為 0（已驗）——任何中文漏進來都會讓字元數變動而觸發自檢。 -->
 

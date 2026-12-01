@@ -31,7 +31,7 @@
 ---
 
 
-<!-- NUWA-CORPUS BEGIN id=utpaladeva-sivastotravali unit=chars expect=44840 -->
+<!-- NUWA-CORPUS BEGIN id=utpaladeva-sivastotravali unit=chars expect=44840 attribution=self -->
 <!-- unit=chars：梵文沒有漢字，expect 是**非空白字元數**。 -->
 ## 第 1 首　`bhaktivilāsākhyaṃ prathamaṃ stotram`
 
