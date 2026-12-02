@@ -96,6 +96,14 @@ REGISTERED = {
     "wang-chongyang-nianpu":      1589,  # 年譜「蕭進銘編」——現代學者的編年，非其手筆
     "qiu-chuji-yulu":             1441,  # 丘長春祖師語錄
     "lu-dongbin-baizibei":         210,  # 呂祖《百字碑》——與《太乙金華宗旨》同屬託名
+
+    #: ⭐ 2026-12-02：《樂育堂語錄別集》（「西江月輯」）——**後人的主題彙編**，
+    #: 29 個主題各自標明來源【卷一】～【卷五】，體例「乐育堂语录曰：…又曰：…」。
+    #: 它的字**就是 `huang-yuanji` 那 126,574 的一部分，換成簡體重排**，
+    #: 所以標了 `derived=huang-yuanji`：**邊界受檢，而合計不重複計數**。
+    #: ⚠️ 本庫未能逐條驗證它與五卷的逐字重複（簡繁轉換需專用對應表，本庫沒有），
+    #:    但它自標來源卷數，故一律排除於詞頻。
+    "leyutang-biejie":     6406,
     #: 《六祖壇經》2026-11-24 分說話人（24 層）。
     #: 2 2 huineng 19,904 -> 13,986，此前壇經字頻偏低約 30%。
     #: 行由品是慧能自述，弘忍／神秀的話在他的引號內，留慧能層但另計轉述。
@@ -420,6 +428,8 @@ REGISTERED = {
     "bpz-jisheng":                 69,
 }
 NOTE = {
+    "leyutang-biejie": "衍生層（derived=huang-yuanji）：後人主題彙編，與五卷重複，不計入合計；"
+                       "全檔 6,631 − 標頭 225（本庫自己的字，含第 9 行那條 57 字的告示）= 6,406 ✅",
     #: ⭐ 講義十檔殘差 **1,106 漢字**，算式閉合：
     #:    目錄 375（全書目錄與頁碼，非語料）
     #:  ＋ 04 檔的書眉與六個標題 165
@@ -503,6 +513,18 @@ ATTRIBUTIONS = ("self", "recorded", "compiled", "attributed",
 
 #: {id: {值}} —— load_all() 會填。一個 id 有多個值＝它的 span 跨了類（見 mayu）。
 ATTRIB = {}
+
+#: ⭐⭐ 2026-12-02：`derived=<來源 id>` —— 這一層的內容**與另一層重複**。
+#:
+#: 為什麼需要：《樂育堂語錄別集》（「西江月輯」）是**後人的主題彙編**
+#: ——29 個主題各自標明來源【卷一】～【卷五】，體例是「乐育堂语录曰：…又曰：…」，
+#: 所以它的 6,406 漢字**就是 `huang-yuanji` 那 126,574 的一部分，換成簡體重排**。
+#: 本庫因此一直把它排除在詞頻之外，**而排除的代價是它沒有自檢邊界**
+#: （邊界漂移不會被發現）。
+#: ⭐ 這個欄位讓兩件事同時成立：**邊界受檢，而合計不重複計數。**
+#: ⚠️ 不要用它標「引別人的書」——`baopuzi-yinshu`（葛洪引仙經）不是 derived，
+#:    那些被引的書不在本庫裡。derived 專指**本庫已有的另一層**。
+DERIVED = {}
 
 
 def _check_attrib(val, path, line):
@@ -655,7 +677,8 @@ def _spans(path):
                                f.get("exclude"),
                                f.get("plain") == "1"),
                         f.get("unit", "han"),
-                        f.get("attribution")))
+                        f.get("attribution"),
+                        f.get("derived")))
     if stack:
         raise SystemExit("BEGIN 沒有收尾：%s 第 %d 行" % (path, stack[-1][0] + 1))
     return out
@@ -677,7 +700,7 @@ def load_all(check=True):
         if "NUWA-CORPUS BEGIN" not in head and "NUWA-CORPUS BEGIN" not in \
                 io.open(path, encoding='utf-8').read():
             continue
-        for aid, expect, _kq, text, unit, attrib in _spans(path):
+        for aid, expect, _kq, text, unit, attrib, derived in _spans(path):
             UNIT[aid] = unit
             #: ⚠️ 沒申報歸屬的 span 一律記下來。2026-12-02 起 272 個 span 全有，
             #:    所以「沒有」只會是新加的層忘了寫——那要擋，不要默默放過。
@@ -685,6 +708,8 @@ def load_all(check=True):
                 ATTRIB.setdefault(aid, set()).update(attrib.split("+"))
             else:
                 noattrib.append((os.path.relpath(path, ROOT), aid))
+            if derived:
+                DERIVED[aid] = derived
             got = measure(text, unit)
             if got != expect:
                 bad.append((os.path.relpath(path, ROOT), aid, expect, got))
@@ -699,6 +724,11 @@ def load_all(check=True):
             print("❌ 標記對不上：%s [%s] expect=%d got=%d (%+d)"
                   % (rel, aid, expect, got, got - expect), file=sys.stderr)
         raise SystemExit("語料邊界漂移了——先查分層，不要改 expect。")
+    #: ⚠️ `derived=` 指的來源層必須真的存在，否則那個宣稱是空的。
+    for aid, src in DERIVED.items():
+        if src not in parts:
+            raise SystemExit("derived=%s 指的來源層不存在（%s 宣稱衍生自它）"
+                             % (src, aid))
     return {aid: "\n".join(v) for aid, v in parts.items()}
 
 
@@ -731,8 +761,16 @@ def main():
         if aid in NOTE:
             print("  %-16s          ↳ %s" % ("", NOTE[aid]))
     print("=" * 62)
-    tot = sum(han(t) for a, t in corp.items() if UNIT.get(a) != "chars")
-    print("  合計 %d 漢字，%d 個角色" % (tot, len(corp)))
+    #: ⚠️ derived 層的字與別層重複，**不計入合計**（否則同一批字數兩次）。
+    base = [a for a in corp if a not in DERIVED]
+    tot = sum(han(corp[a]) for a in base if UNIT.get(a) != "chars")
+    print("  合計 %d 漢字，%d 個角色" % (tot, len(base)))
+    if DERIVED:
+        print("  ＋ 衍生層 %d 個、%d 漢字（**與來源層重複，已不計入合計**）："
+              % (len(DERIVED),
+                 sum(han(corp[a]) for a in DERIVED if UNIT.get(a) != "chars")))
+        for a in sorted(DERIVED):
+            print("     %-20s 衍生自 %s" % (a, DERIVED[a]))
     sk = [a for a in corp if UNIT.get(a) == "chars"]
     if sk:
         print("  ＋ 非漢語語料 %d 層、%d 非空白字元（另計，見 unit=chars）"
